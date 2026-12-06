@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nextsoftdigital.pages.dev/sitemap.xml
