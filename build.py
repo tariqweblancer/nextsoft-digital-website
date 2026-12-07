@@ -122,9 +122,9 @@ def json_ld(page_url, extra_offers=True):
         "url": page_url,
         "logo": BASE + "/assets/img/logo-mark.webp",
         "image": BASE + "/assets/img/poster-grow-business.webp",
-        "description": "NextSoft Digital creates AI video ads, cinematic product videos, social media reels and websites for businesses in Pakistan.",
+        "description": "NextSoft Digital creates AI video ads, cinematic product videos, social media reels and websites for businesses in Pakistan and worldwide.",
         "founder": {"@type": "Person", "name": "Tariq Mahmood"},
-        "areaServed": {"@type": "Country", "name": "Pakistan"},
+        "areaServed": [{"@type": "Country", "name": "Pakistan"}, {"@type": "Place", "name": "Worldwide"}],
         "priceRange": "Contact for a quote",
         "telephone": "+92-345-3302216",
         "email": GMAIL,
@@ -202,7 +202,7 @@ def footer():
 <picture><source srcset="/assets/img/logo-mark.webp" type="image/webp"><img src="/assets/img/logo-mark.webp" alt="NextSoft Digital logo" width="52" height="52" loading="lazy"></picture>
 <h4>NextSoft Digital</h4>
 <p>Creative Ideas. Digital Impact.</p>
-<p>AI video ads, reels, websites and digital services for businesses across Pakistan.</p></div>
+<p>AI video ads, reels, websites and digital services for businesses in Pakistan and worldwide.</p></div>
 <div><h4>Explore</h4><ul>
 <li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li>
 <li><a href="portfolio.html">Our Work</a></li><li><a href="about.html">About</a></li>
@@ -213,7 +213,7 @@ def footer():
 <li><a href="{wa_link('Hello NextSoft Digital!')}">WhatsApp: {WA_DISPLAY}</a></li>
 <li><a href="mailto:{GMAIL}">Email: {GMAIL}</a></li>
 <li><a href="{FB}" target="_blank" rel="noopener">Facebook: NextSoft Digital</a></li>
-<li>Pakistan — serving businesses nationwide</li></ul>
+<li>Pakistan &amp; worldwide — serving businesses online</li></ul>
 <p>Message us on WhatsApp for a free consultation and a clear quote.</p></div>
 </div>
 <div class="footer-bottom"><div class="wrap">
@@ -281,15 +281,15 @@ def page_home():
         reel_card(n, t, ind, c, d) for n, t, ind, c, d in REELS if n in featured
     )
     return (
-        head("index.html", "NextSoft Digital — AI Video Ads, Reels & Websites in Pakistan",
-             "NextSoft Digital creates AI video ads, cinematic product videos, social media reels and websites for businesses across Pakistan. Watch 10 sample ads and get a quote on WhatsApp.",
+        head("index.html", "NextSoft Digital — AI Video Ads, Reels & Websites for Businesses Worldwide",
+             "NextSoft Digital creates AI video ads, cinematic product videos, social media reels and websites for businesses in Pakistan and worldwide. Watch 10 sample ads and get a quote on WhatsApp.",
              BASE + "/")
         + header("index.html")
         + f"""<section class="hero"><div class="wrap"><div class="hero-grid">
 <div>
 <span class="hero-badge"><span class="dot" aria-hidden="true"></span>AI Video Ads · Websites · Digital Growth</span>
 <h1>Creative Ideas.<br><span class="gold-underline">Digital Impact.</span></h1>
-<p class="lead">NextSoft Digital creates AI video ads, cinematic product videos, reels and websites that help Pakistani businesses get noticed — and get customers on WhatsApp.</p>
+<p class="lead">NextSoft Digital creates AI video ads, cinematic product videos, reels and websites that help businesses get noticed — and get customers on WhatsApp, in Pakistan and worldwide.</p>
 <div class="hero-actions">
 <a class="btn btn-whatsapp" href="{wa_link('Hello NextSoft Digital! I want a video ad for my business.')}">{WA_SVG}Chat on WhatsApp</a>
 <a class="btn btn-primary" href="portfolio.html">View Our Work</a>
@@ -422,24 +422,24 @@ data-src="/assets/img/poster-grow-business.webp" data-title="Grow Your Business 
 def page_about():
     return (
         head("about.html", "About NextSoft Digital — Tariq Mahmood, Founder",
-             "NextSoft Digital is a Pakistani digital agency founded by Tariq Mahmood, creating AI video ads, reels and websites that bring customers to your WhatsApp.",
+             "NextSoft Digital is a digital agency founded by Tariq Mahmood in Pakistan, serving clients worldwide, creating AI video ads, reels and websites that bring customers to your WhatsApp.",
              BASE + "/about.html")
         + header("about.html")
         + f"""<section class="section"><div class="wrap"><div class="about-grid">
 <div class="founder-card reveal">
 <picture><source srcset="/assets/img/founder.webp" type="image/webp"><img src="/assets/img/founder.webp" alt="Tariq Mahmood, founder of NextSoft Digital, in his office" width="800" height="1000"></picture>
 <div class="founder-info"><h3>Tariq Mahmood</h3><p class="role">Founder, NextSoft Digital</p>
-<p>“I started NextSoft Digital so small businesses in Pakistan could advertise like big brands — without big-brand budgets.”</p></div></div>
+<p>“I started NextSoft Digital so small businesses everywhere could advertise like big brands — without big-brand budgets.”</p></div></div>
 <div>
 <span class="eyebrow">About Us</span>
 <h1>A Small Agency with a Simple Mission</h1>
-<p class="lead">Help Pakistani businesses get noticed — and get customers.</p>
-<p>NextSoft Digital is a digital agency from Pakistan. We combine AI video production, professional editing and honest marketing to create ads that a shop owner can afford — and a customer cannot ignore.</p>
+<p class="lead">Help businesses get noticed — and get customers, in Pakistan and worldwide.</p>
+<p>NextSoft Digital is a digital agency based in Pakistan, serving clients worldwide. We combine AI video production, professional editing and honest marketing to create ads that a shop owner can afford — and a customer cannot ignore.</p>
 <p>We work with restaurants, property dealers, fashion and perfume brands, mobile shops, clinics, gyms, schools and small businesses of every kind. Whether it is one video ad or a full online presence, the goal is always the same: more enquiries, more customers, more growth.</p>
 <ul class="check-list">
 <li>{CHECK_SVG}<span><strong>No fake promises.</strong> We show you real samples of our work before you pay anything.</span></li>
 <li>{CHECK_SVG}<span><strong>Clear quotes first.</strong> You always know the price before the work starts.</span></li>
-<li>{CHECK_SVG}<span><strong>Built for Pakistani businesses.</strong> Urdu captions, local audiences, WhatsApp-first contact.</span></li>
+<li>{CHECK_SVG}<span><strong>Built for growing businesses.</strong> Urdu and English captions, local and international audiences, WhatsApp-first contact.</span></li>
 <li>{CHECK_SVG}<span><strong>One team, end to end.</strong> Script, visuals, voiceover, editing and delivery — handled by us.</span></li>
 </ul>
 <div class="hero-actions"><a class="btn btn-primary" href="portfolio.html">See Our Work</a>
@@ -512,7 +512,7 @@ def page_faq():
         ("How does the contact form work?",
          "Right now the form opens WhatsApp with your message already written — press send and we reply there. If you prefer email, write to nextsoftdigital@gmail.com. A direct email form can be connected on request."),
         ("Which businesses do you work with?",
-         "Restaurants, property dealers, fashion and perfume brands, mobile and electronics shops, clinics, gyms, salons, schools, grocery stores, e-commerce stores and small businesses of every kind, across Pakistan."),
+         "Restaurants, property dealers, fashion and perfume brands, mobile and electronics shops, clinics, gyms, salons, schools, grocery stores, e-commerce stores and small businesses of every kind, in Pakistan and worldwide."),
     ]
     items = ""
     for q, a in faqs:
@@ -579,7 +579,7 @@ def page_contact():
 <div class="info-card reveal"><div class="icon-tile">{FB_SVG}</div>
 <div><h3>Facebook</h3><p><a href="{FB}" target="_blank" rel="noopener">NextSoft Digital on Facebook</a><br>Follow our page for sample ads, offers and updates.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{ICONS['web']}</div>
-<div><h3>Where We Work</h3><p>Pakistan — serving businesses nationwide, online. All meetings happen on WhatsApp, phone or email.</p></div></div>
+<div><h3>Where We Work</h3><p>Pakistan &amp; worldwide — we serve businesses everywhere, fully online. All meetings happen on WhatsApp, phone or email.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{CHECK_SVG}</div>
 <div><h3>What Happens Next</h3><p>We reply with questions about your business, then a clear quote and a plan. No payment is taken before you approve the quote.</p></div></div>
 </div></div></div></section>
