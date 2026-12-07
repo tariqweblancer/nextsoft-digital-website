@@ -11,6 +11,7 @@ BASE = "https://nextsoftdigital.pages.dev"
 WA = "https://wa.me/923453302216"
 GMAIL = "nextsoftdigital@gmail.com"
 FB = "https://www.facebook.com/profile.php?id=61565967191502"
+IG = "https://www.instagram.com/nextsoftdigital/"
 WA_DISPLAY = "+92 345 3302216"
 
 
@@ -101,6 +102,7 @@ MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
 PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4V11H7.8v3h2.4v7h3.3z"/></svg>'
+IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>'
 
 NAV = [
     ("index.html", "Home"), ("services.html", "Services"), ("portfolio.html", "Work"),
@@ -128,7 +130,7 @@ def json_ld(page_url, extra_offers=True):
         "priceRange": "$49-$499",
         "telephone": "+92-345-3302216",
         "email": GMAIL,
-        "sameAs": [FB],
+        "sameAs": [FB, IG],
     }
     if offers:
         data["makesOffer"] = offers
@@ -177,6 +179,7 @@ def header(active):
 <a href="{wa_link('Hello NextSoft Digital! I want to discuss a project.')}">{WA_SVG}<span>{WA_DISPLAY}</span></a>
 <a class="tb-mail" href="mailto:{GMAIL}">{MAIL_SVG}<span>{GMAIL}</span></a>
 <a href="{FB}" target="_blank" rel="noopener" aria-label="NextSoft Digital on Facebook">{FB_SVG}<span>Facebook</span></a>
+<a href="{IG}" target="_blank" rel="noopener" aria-label="NextSoft Digital on Instagram">{IG_SVG}<span>Instagram</span></a>
 </div></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html" aria-label="NextSoft Digital — home">
@@ -213,6 +216,7 @@ def footer():
 <li><a href="{wa_link('Hello NextSoft Digital!')}">WhatsApp: {WA_DISPLAY}</a></li>
 <li><a href="mailto:{GMAIL}">Email: {GMAIL}</a></li>
 <li><a href="{FB}" target="_blank" rel="noopener">Facebook: NextSoft Digital</a></li>
+<li><a href="{IG}" target="_blank" rel="noopener">Instagram: @nextsoftdigital</a></li>
 <li>Pakistan &amp; worldwide — serving businesses online</li></ul>
 <p>Message us on WhatsApp for a free consultation and a clear quote.</p></div>
 </div>
@@ -596,6 +600,8 @@ def page_contact():
 <div><h3>Email</h3><p><a href="mailto:{GMAIL}">{GMAIL}</a><br>For formal enquiries, proposals and longer briefs.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{FB_SVG}</div>
 <div><h3>Facebook</h3><p><a href="{FB}" target="_blank" rel="noopener">NextSoft Digital on Facebook</a><br>Follow our page for sample ads, offers and updates.</p></div></div>
+<div class="info-card reveal"><div class="icon-tile">{IG_SVG}</div>
+<div><h3>Instagram</h3><p><a href="{IG}" target="_blank" rel="noopener">@nextsoftdigital on Instagram</a><br>Watch our latest reels and sample ads every evening.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{ICONS['web']}</div>
 <div><h3>Where We Work</h3><p>Pakistan &amp; worldwide — we serve businesses everywhere, fully online. All meetings happen on WhatsApp, phone or email.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{CHECK_SVG}</div>
