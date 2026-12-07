@@ -181,6 +181,7 @@ button{font-family:inherit;cursor:pointer}
 .tier h3{font-size:1.35rem;margin-top:.4rem}
 .tier-price{font-family:var(--font-head);font-weight:800;font-size:1.6rem;color:var(--navy);margin:.4rem 0 .2rem}
 .tier-price small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.tier-price-intl{font-weight:700;font-size:1rem;color:var(--blue,#2563eb);margin:0 0 .6rem}
 .tier ul{margin:1rem 0 1.4rem;display:grid;gap:.55rem}
 .tier ul li{display:flex;gap:.55rem;color:var(--muted);font-size:.95rem}
 .tier ul svg{width:19px;height:19px;color:var(--blue);flex:none;margin-top:.15rem}
