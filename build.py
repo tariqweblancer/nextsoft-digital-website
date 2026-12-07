@@ -125,7 +125,7 @@ def json_ld(page_url, extra_offers=True):
         "description": "NextSoft Digital creates AI video ads, cinematic product videos, social media reels and websites for businesses in Pakistan and worldwide.",
         "founder": {"@type": "Person", "name": "Tariq Mahmood"},
         "areaServed": [{"@type": "Country", "name": "Pakistan"}, {"@type": "Place", "name": "Worldwide"}],
-        "priceRange": "Contact for a quote",
+        "priceRange": "$49-$499",
         "telephone": "+92-345-3302216",
         "email": GMAIL,
         "sameAs": [FB],
