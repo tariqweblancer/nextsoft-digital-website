@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://nextsoftdigital.pages.dev"
 WA = "https://wa.me/923453302216"
 GMAIL = "nextsoftdigital@gmail.com"
+FB = "https://www.facebook.com/profile.php?id=61565967191502"
 WA_DISPLAY = "+92 345 3302216"
 
 
@@ -99,6 +100,7 @@ WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
 PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4V11H7.8v3h2.4v7h3.3z"/></svg>'
 
 NAV = [
     ("index.html", "Home"), ("services.html", "Services"), ("portfolio.html", "Work"),
@@ -126,6 +128,7 @@ def json_ld(page_url, extra_offers=True):
         "priceRange": "Contact for a quote",
         "telephone": "+92-345-3302216",
         "email": GMAIL,
+        "sameAs": [FB],
     }
     if offers:
         data["makesOffer"] = offers
@@ -173,6 +176,7 @@ def header(active):
 <div class="topbar-contacts">
 <a href="{wa_link('Hello NextSoft Digital! I want to discuss a project.')}">{WA_SVG}<span>{WA_DISPLAY}</span></a>
 <a class="tb-mail" href="mailto:{GMAIL}">{MAIL_SVG}<span>{GMAIL}</span></a>
+<a href="{FB}" target="_blank" rel="noopener" aria-label="NextSoft Digital on Facebook">{FB_SVG}<span>Facebook</span></a>
 </div></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html" aria-label="NextSoft Digital — home">
@@ -208,6 +212,7 @@ def footer():
 <div><h4>Contact</h4><ul>
 <li><a href="{wa_link('Hello NextSoft Digital!')}">WhatsApp: {WA_DISPLAY}</a></li>
 <li><a href="mailto:{GMAIL}">Email: {GMAIL}</a></li>
+<li><a href="{FB}" target="_blank" rel="noopener">Facebook: NextSoft Digital</a></li>
 <li>Pakistan — serving businesses nationwide</li></ul>
 <p>Message us on WhatsApp for a free consultation and a clear quote.</p></div>
 </div>
@@ -571,6 +576,8 @@ def page_contact():
 <div><h3>WhatsApp — Fastest Reply</h3><p><a href="{wa_link('Hello NextSoft Digital!')}">{WA_DISPLAY}</a><br>Tap to chat — share your business details and get a quote.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{MAIL_SVG}</div>
 <div><h3>Email</h3><p><a href="mailto:{GMAIL}">{GMAIL}</a><br>For formal enquiries, proposals and longer briefs.</p></div></div>
+<div class="info-card reveal"><div class="icon-tile">{FB_SVG}</div>
+<div><h3>Facebook</h3><p><a href="{FB}" target="_blank" rel="noopener">NextSoft Digital on Facebook</a><br>Follow our page for sample ads, offers and updates.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{ICONS['web']}</div>
 <div><h3>Where We Work</h3><p>Pakistan — serving businesses nationwide, online. All meetings happen on WhatsApp, phone or email.</p></div></div>
 <div class="info-card reveal"><div class="icon-tile">{CHECK_SVG}</div>
