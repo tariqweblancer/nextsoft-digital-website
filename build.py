@@ -461,20 +461,19 @@ def page_about():
 
 
 def page_packages():
-    def tier(name, pk, us, blurb, feats, featured=False, tag=""):
+    def tier(name, price, blurb, feats, featured=False, tag=""):
         wa = "https://wa.me/923453302216?text=" + urllib.parse.quote(
             f"Assalamualaikum! Mujhe {name} package ki detail chahiye. Mera business: ")
         return f"""<article class="card tier{' featured' if featured else ''} reveal">
 {('<span class="tier-tag">' + tag + '</span>') if tag else ''}
 <h3>{name}</h3>
-<p class="tier-price">{pk}</p>
-<p class="tier-price-intl">{us}</p>
+<p class="tier-price">{price}</p>
 <p>{blurb}</p>
 <ul>{''.join('<li>' + CHECK_SVG + '<span>' + f + '</span></li>' for f in feats)}</ul>
 <a class="btn {'btn-primary' if featured else 'btn-outline'}" href="{wa}" target="_blank" rel="noopener">Order on WhatsApp</a></article>"""
     return (
         head("packages.html", "Packages & Pricing — NextSoft Digital",
-             "Clear, honest pricing from NextSoft Digital: AI video ad packages from Rs 7,500 in Pakistan and $79 worldwide, monthly reels packs, websites from Rs 45,000 / $299 and POS software. 48–72 hour delivery.",
+             "Clear, honest USD pricing from NextSoft Digital: AI video ads from $49, monthly packs from $149, websites from $299 and POS software from $399. 48–72 hour delivery, worldwide.",
              BASE + "/packages.html")
         + header("packages.html")
         + f"""<section class="section"><div class="wrap">
@@ -482,26 +481,26 @@ def page_packages():
 <h1>Simple Packages, Honest Prices</h1>
 <p class="lead">Clear prices for businesses in Pakistan and worldwide — no hidden costs. Pick a package, message us on WhatsApp, and we start with a concept for your first ad.</p></div>
 <div class="grid-3">
-{tier("Starter", "Rs 7,500 <small>/ ad</small>", "$79 / ad — International",
+{tier("Starter", "$49 <small>/ ad</small>",
 "One polished AI video ad to test what video can do for your business.",
 ["1 AI video ad (15–30 seconds)", "Professional voiceover", "Captions on every scene (Urdu or English)", "Cover thumbnail included", "WhatsApp call to action", "1 revision included", "Ready for Facebook, Instagram &amp; TikTok"])}
-{tier("Growth", "Rs 24,000 <small>/ month</small>", "$249 / month — International",
+{tier("Growth", "$149 <small>/ month</small>",
 "A month of ads that keeps your business in front of customers.",
-["4 AI video ads per month", "Professional voiceover &amp; captions", "Cover thumbnails included", "Captions &amp; hashtags for every post", "WhatsApp call to action on every ad", "2 revisions per ad", "Rs 6,000 per ad — save vs Starter"], featured=True, tag="Most Popular")}
-{tier("Pro", "Rs 42,000 <small>/ month</small>", "$449 / month — International",
+["4 AI video ads per month", "Professional voiceover &amp; captions", "Cover thumbnails included", "Captions &amp; hashtags for every post", "WhatsApp call to action on every ad", "2 revisions per ad", "Under $38 per ad — save vs Starter"], featured=True, tag="Most Popular")}
+{tier("Pro", "$279 <small>/ month</small>",
 "Maximum presence for businesses ready to grow fast.",
 ["8 AI video ads per month", "Everything in Growth, plus", "Posting guidance for every ad", "Priority delivery", "WhatsApp call to action on every ad", "2 revisions per ad"])}
 </div>
-<p class="price-note">Delivery in 48–72 hours per ad. 50% advance to start, balance on delivery. Need something custom? Message us on WhatsApp for a free, fixed quote.</p>
+<p class="price-note">All prices in USD. Delivery in 48–72 hours per ad. 50% advance to start, balance on delivery. Pakistani clients may pay the PKR equivalent at the day's exchange rate. Need something custom? Message us on WhatsApp for a free, fixed quote.</p>
 </div></section>
 <section class="section alt"><div class="wrap">
 <div class="section-head center"><span class="eyebrow">Websites &amp; Software</span>
 <h2>Starting Prices</h2>
 <p class="lead">Professional websites and business software, built for customers — final quote depends on pages and features.</p></div>
 <div class="grid-3">
-<article class="card tier reveal"><h3>Business Website</h3><p class="tier-price">Rs 45,000 <small>from</small></p><p class="tier-price-intl">$299 from — International</p><p>A fast, professional website (5–7 pages) with your services, portfolio and a WhatsApp contact button.</p><a class="btn btn-outline" href="contact.html?service=website-development">Get a Quote</a></article>
-<article class="card tier reveal"><h3>E-commerce Store</h3><p class="tier-price">Rs 75,000 <small>from</small></p><p class="tier-price-intl">$499 from — International</p><p>A complete online store with products, cart and checkout — ready to take orders.</p><a class="btn btn-outline" href="contact.html?service=ecommerce-websites">Get a Quote</a></article>
-<article class="card tier reveal"><h3>Shop POS Software</h3><p class="tier-price">Rs 60,000 <small>from</small></p><p class="tier-price-intl">$399 from — International</p><p>Billing, stock and reports for your shop — simple software your staff can learn in a day.</p><a class="btn btn-outline" href="contact.html?service=shop-management-software">Get a Quote</a></article>
+<article class="card tier reveal"><h3>Business Website</h3><p class="tier-price">$299 <small>from</small></p><p>A fast, professional website (5–7 pages) with your services, portfolio and a WhatsApp contact button.</p><a class="btn btn-outline" href="contact.html?service=website-development">Get a Quote</a></article>
+<article class="card tier reveal"><h3>E-commerce Store</h3><p class="tier-price">$499 <small>from</small></p><p>A complete online store with products, cart and checkout — ready to take orders.</p><a class="btn btn-outline" href="contact.html?service=ecommerce-websites">Get a Quote</a></article>
+<article class="card tier reveal"><h3>Shop POS Software</h3><p class="tier-price">$399 <small>from</small></p><p>Billing, stock and reports for your shop — simple software your staff can learn in a day.</p><a class="btn btn-outline" href="contact.html?service=shop-management-software">Get a Quote</a></article>
 </div>
 </div></section>
 """
@@ -513,7 +512,7 @@ def page_packages():
 def page_faq():
     faqs = [
         ("How much does a video ad cost?",
-         "Our prices are clear and fixed: a single AI video ad (Starter) is Rs 7,500 in Pakistan or $79 internationally. Monthly packs: Growth (4 ads) Rs 24,000 / $249, and Pro (8 ads) Rs 42,000 / $449. Websites start at Rs 45,000 / $299. See the Packages page for full details — and message us on WhatsApp if you need something custom."),
+         "Our prices are clear and fixed, in USD: a single AI video ad (Starter) is $49. Monthly packs: Growth (4 ads) $149/month, and Pro (8 ads) $279/month. Websites start at $299 and POS software at $399. See the Packages page for full details — and message us on WhatsApp if you need something custom."),
         ("How long does it take to make my ad?",
          "Delivery is 48–72 hours per ad, from your brief and advance payment to the final video. We confirm the timeline with you before we start, so you always know when to expect it."),
         ("Can I see a sample for my business before I pay?",
